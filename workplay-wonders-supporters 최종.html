@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>워크플레이 원더스 | 일반인 연기클래스 서포터즈 모집</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD600;
+    --yellow-dark: #E6C200;
+    --yellow-light: #FFF9C4;
+    --black: #111111;
+    --white: #FFFFFF;
+    --gray-100: #F8F8F8;
+    --gray-200: #EEEEEE;
+    --gray-500: #999999;
+    --gray-700: #444444;
+    --accent-red: #E53935;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Noto Sans KR', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--yellow);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-follower {
+    width: 36px; height: 36px;
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s cubic-bezier(.23,1,.32,1), opacity 0.3s;
+    opacity: 0.6;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 24px 80px;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,214,0,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--black);
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+
+  .hero-eyebrow {
+    font-size: clamp(13px, 3vw, 17px);
+    font-weight: 300;
+    color: var(--gray-500);
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-family: var(--font-body);
+    font-size: clamp(38px, 9vw, 100px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .hero-title .highlight {
+    color: var(--yellow);
+    display: inline;
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 3vw, 22px);
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 52px;
+    line-height: 1.7;
+  }
+
+  .hero-sub strong {
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  /* Countdown */
+  .countdown-wrap {
+    margin-bottom: 48px;
+  }
+
+  .countdown-label {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--gray-500);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .countdown {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .countdown-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,214,0,0.25);
+    border-radius: 8px;
+    padding: 14px 20px;
+    min-width: 72px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.3s;
+  }
+
+  .countdown-box:hover {
+    border-color: var(--yellow);
+  }
+
+  .countdown-box .num {
+    font-family: var(--font-display);
+    font-size: 38px;
+    color: var(--yellow);
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+
+  .countdown-box .unit {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  .countdown-sep {
+    font-size: 28px;
+    color: var(--yellow);
+    font-weight: 300;
+    margin-top: -8px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--black);
+    font-weight: 900;
+    font-size: 18px;
+    padding: 20px 52px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 0 0 0 rgba(255,214,0,0.4);
+  }
+
+  .cta-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0);
+    transition: background 0.2s;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 40px rgba(255,214,0,0.45);
+  }
+
+  .cta-sub {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--gray-500);
+  }
+
+  /* Scrolling marquee */
+  .marquee-wrap {
+    overflow: hidden;
+    background: var(--yellow);
+    padding: 14px 0;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-item {
+    font-weight: 900;
+    font-size: 14px;
+    color: var(--black);
+    letter-spacing: 0.15em;
+    padding: 0 32px;
+    text-transform: uppercase;
+  }
+
+  .marquee-dot {
+    color: rgba(0,0,0,0.3);
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Section */
+  section {
+    padding: 80px 24px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--yellow);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 40px;
+  }
+
+  /* Schedule table */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .schedule-grid { grid-template-columns: 1fr; }
+  }
+
+  .schedule-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.3s, transform 0.3s, background 0.3s;
+    cursor: default;
+  }
+
+  .schedule-card:hover {
+    border-color: rgba(255,214,0,0.5);
+    background: rgba(255,214,0,0.04);
+    transform: translateY(-4px);
+  }
+
+  .schedule-card .sc-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--yellow);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .schedule-card .sc-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  /* Benefits */
+  .benefits-wrap {
+    background: rgba(255,214,0,0.04);
+    border: 1px solid rgba(255,214,0,0.18);
+    border-radius: 16px;
+    padding: 40px;
+  }
+
+  .benefit-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.25s;
+  }
+
+  .benefit-row:last-child { border-bottom: none; }
+
+  .benefit-row:hover .benefit-icon {
+    background: var(--yellow);
+    color: var(--black);
+  }
+
+  .benefit-icon {
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--yellow);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: all 0.25s;
+    color: var(--yellow);
+  }
+
+  .benefit-text .bt-main {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .benefit-text .bt-sub {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+
+  /* Value cards */
+  .value-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 640px) {
+    .value-grid { grid-template-columns: 1fr; }
+  }
+
+  .value-card {
+    background: #181818;
+    padding: 36px 32px;
+    transition: background 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .value-card:hover {
+    background: #202020;
+    transform: scale(1.01);
+  }
+
+  .value-card .vc-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--yellow);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .value-card .vc-title span.ico {
+    font-size: 22px;
+  }
+
+  .value-card ul {
+    list-style: none;
+  }
+
+  .value-card ul li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    padding: 4px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .value-card ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--yellow);
+    font-size: 12px;
+  }
+
+  .value-card ul li em {
+    color: var(--yellow);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* Mission section */
+  .mission-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .mission-wrap { grid-template-columns: 1fr; }
+  }
+
+  .mission-card {
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .mission-card:hover {
+    border-color: var(--yellow);
+    background: rgba(255,214,0,0.04);
+    transform: translateY(-4px);
+  }
+
+  .mission-card .mc-or {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gray-500);
+    margin-bottom: 10px;
+  }
+
+  .mission-card .mc-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .mission-card .mc-desc {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+
+  /* Notice box */
+  .notice-box {
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+
+  .notice-box p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+  }
+
+  .notice-box p strong {
+    color: var(--yellow);
+  }
+
+  /* Fee section */
+  .fee-highlight {
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 16px;
+    padding: 48px 40px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .fee-highlight .fh-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    opacity: 0.6;
+    margin-bottom: 12px;
+  }
+
+  .fee-highlight .fh-num {
+    font-family: var(--font-display);
+    font-size: clamp(60px, 12vw, 120px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+
+  .fee-highlight .fh-sub {
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.7;
+    margin-bottom: 20px;
+  }
+
+  .fee-highlight .fh-note {
+    display: inline-block;
+    background: rgba(0,0,0,0.12);
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* Poster section */
+  .poster-section {
+    text-align: center;
+    padding: 40px 24px 80px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .poster-section img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 20px 80px rgba(255,214,0,0.15);
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+
+  .poster-section img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 28px 100px rgba(255,214,0,0.25);
+  }
+
+  /* CTA section */
+  .cta-section {
+    background: #0a0a0a;
+    text-align: center;
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(255,214,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section .deadline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(229,57,53,0.12);
+    border: 1px solid rgba(229,57,53,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: #ff6b6b;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+
+  .cta-section .deadline .dot {
+    width: 7px; height: 7px;
+    background: #ff6b6b;
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .cta-section h2 {
+    font-size: clamp(28px, 6vw, 56px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .cta-section p {
+    color: var(--gray-500);
+    font-size: 15px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .cta-section .cta-btn {
+    font-size: 20px;
+    padding: 22px 64px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  footer .ft-logo {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  footer .ft-logo span {
+    color: var(--yellow);
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--gray-500);
+    line-height: 1.8;
+  }
+
+  footer a {
+    color: var(--yellow);
+    text-decoration: none;
+  }
+
+  /* Divider */
+  .section-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  /* Why acting grid */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 640px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .pc-only { display: none; }
+  }
+
+  .why-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 32px 28px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s, background 0.3s;
+    cursor: default;
+  }
+
+  .why-card:hover {
+    border-color: rgba(255,214,0,0.4);
+    background: rgba(255,214,0,0.03);
+    transform: translateY(-5px);
+  }
+
+  .why-num {
+    font-family: var(--font-display);
+    font-size: 52px;
+    color: rgba(255,214,0,0.12);
+    line-height: 1;
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    letter-spacing: 0.02em;
+  }
+
+  .why-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .why-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .why-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.58);
+    line-height: 2;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Sticky nav */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(17,17,17,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s;
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 14px 20px; }
+  }
+
+  .nav-logo {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-logo span { color: var(--yellow); }
+
+  .nav-cta {
+    background: var(--yellow);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .nav-cta:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 20px rgba(255,214,0,0.4);
+  }
+
+  /* Step timeline */
+  .timeline {
+    position: relative;
+    padding-left: 24px;
+    border-left: 2px solid rgba(255,214,0,0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 32px 28px;
+    transition: all 0.3s;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 4px;
+    width: 12px; height: 12px;
+    background: var(--yellow);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(255,214,0,0.15);
+    transition: box-shadow 0.3s;
+  }
+
+  .timeline-item:hover::before {
+    box-shadow: 0 0 0 8px rgba(255,214,0,0.2);
+  }
+
+  .ti-date {
+    font-size: 13px;
+    color: var(--yellow);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .ti-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .ti-sub {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+
+  /* Full width sections */
+  .full-section {
+    width: 100%;
+    padding: 80px 0;
+  }
+
+  .inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursor-follower"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">WORKPLAY <span>WONDERS</span></div>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSdFp9Lg8p_-sUWjCTqhtJWTPkTq1xoZH-iQU3hOmqhtcqlckQ/viewform?usp=dialog" target="_blank" class="nav-cta">서포터즈 신청하기 →</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero" style="max-width:100%; width:100%;">
+  <div class="hero-badge reveal">서포터즈 모집 중</div>
+  <p class="hero-eyebrow reveal">WORKPLAY WONDERS × 워플원 7기</p>
+  <h1 class="hero-title reveal">
+    <span class="highlight">연기의 기초</span>부터<br>
+    <span class="highlight">무대 경험</span>까지
+  </h1>
+  <p class="hero-sub reveal">
+    <strong>20주</strong>간의 체계적인 훈련, <strong>혜화 연극 무대</strong> 참여<br>
+    지금 서포터즈로 신청하면 <strong>최대 10만원 리워드</strong>까지
+  </p>
+
+  <div class="countdown-wrap reveal">
+    <div class="countdown-label">신청 마감까지</div>
+    <div class="countdown" id="countdown">
+      <div class="countdown-box"><div class="num" id="cd-days">00</div><div class="unit">Days</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-box"><div class="num" id="cd-hours">00</div><div class="unit">Hours</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-box"><div class="num" id="cd-mins">00</div><div class="unit">Mins</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-box"><div class="num" id="cd-secs">00</div><div class="unit">Secs</div></div>
+    </div>
+  </div>
+
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSdFp9Lg8p_-sUWjCTqhtJWTPkTq1xoZH-iQU3hOmqhtcqlckQ/viewform?usp=dialog" target="_blank" class="cta-btn reveal">서포터즈 신청하기 →</a>
+  <p class="cta-sub reveal">모집 마감: 2026년 5월 8일 23:59 &nbsp;·&nbsp; 결과 발표: 5월 11일</p>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">워플원 7기 서포터즈 모집</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">연기 처음이어도 가능</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">최종 공연 무대 참여</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">서포터즈 리워드 지급</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">연극 무대까지 20주</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">워플원 7기 서포터즈 모집</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">연기 처음이어도 가능</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">최종 공연 무대 참여</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">서포터즈 리워드 지급</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">연극 무대까지 20주</span><span class="marquee-item marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- About -->
+<div class="full-section" style="background:#0d0d0d;">
+  <div class="inner">
+    <p class="section-label reveal">ABOUT THE PROGRAM</p>
+    <h2 class="section-title reveal">연기 무대까지<br>20주의 여정</h2>
+    <div class="schedule-grid reveal">
+      <div class="schedule-card">
+        <div class="sc-label">📅 모집 기간</div>
+        <div class="sc-value">4월 21일 ~ 5월 8일 23:59</div>
+      </div>
+      <div class="schedule-card">
+        <div class="sc-label">📣 결과 발표</div>
+        <div class="sc-value">5월 11일 (개별 안내)</div>
+      </div>
+      <div class="schedule-card">
+        <div class="sc-label">🗓 수업 기간</div>
+        <div class="sc-value">5월 13일 ~ (20주 과정)<br>매주 수요일 19:30 ~ 22:00</div>
+      </div>
+      <div class="schedule-card">
+        <div class="sc-label">📍 수업 장소</div>
+        <div class="sc-value">2호선 구로디지털단지역<br>1호선 가산디지털단지역 인근</div>
+      </div>
+      <div class="schedule-card">
+        <div class="sc-label">🎭 공연 일정</div>
+        <div class="sc-value">10월 3일 ~ 4일 (2일간)</div>
+      </div>
+      <div class="schedule-card">
+        <div class="sc-label">🗺 공연 장소</div>
+        <div class="sc-value">혜화역 인근</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- Benefits -->
+<section class="reveal">
+  <p class="section-label">SUPPORTERS BENEFIT</p>
+  <h2 class="section-title">서포터즈 혜택</h2>
+  <div class="benefits-wrap">
+    <div class="benefit-row">
+      <div class="benefit-icon">💰</div>
+      <div class="benefit-text">
+        <div class="bt-main">최대 월 10만원 리워드 지급</div>
+        <div class="bt-sub">블로그 포스팅 1건: 5만원 / 인스타그램 게시글 2건: 5만원<br>매월 미션 수행 시 최대 10만원 누적 적립 가능</div>
+      </div>
+    </div>
+    <div class="benefit-row">
+      <div class="benefit-icon">✨</div>
+      <div class="benefit-text">
+        <div class="bt-main">작품비 15만원 면제</div>
+        <div class="bt-sub">서포터즈 선정 시 워플원 7기 수강생으로 참여, 작품비 15만원이 면제됩니다</div>
+      </div>
+    </div>
+    <div class="benefit-row">
+      <div class="benefit-icon">🎭</div>
+      <div class="benefit-text">
+        <div class="bt-main">혜화 연극 무대 참여</div>
+        <div class="bt-sub">10월 3~4일, 혜화역 인근 실제 극장에서 최종 공연에 무대 배우로 참여합니다</div>
+      </div>
+    </div>
+    <div class="benefit-row">
+      <div class="benefit-icon">📸</div>
+      <div class="benefit-text">
+        <div class="bt-main">개인 프로필 촬영 지원</div>
+        <div class="bt-sub">스튜디오 촬영 지원 · 두 가지 컨셉 원본&보정본 제공 · 개인 프로필로 활용 가능</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fee -->
+<div class="full-section" style="background:#0a0a0a;">
+  <div class="inner">
+    <p class="section-label reveal">TUITION</p>
+    <h2 class="section-title reveal">수강료 안내</h2>
+    <div class="fee-highlight reveal">
+      <div class="fh-label">리워드 적용 시 실납부금</div>
+      <div class="fh-num">5<span style="font-size:0.5em">만원</span></div>
+      <div class="fh-sub">4주 기준 (정가 15만원)</div>
+      <div class="fh-note">🎁 매달 미션 수행 시 리워드 10만원 적용 → 실질 5만원/월</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- Mission -->
+<section class="reveal">
+  <p class="section-label">SUPPORTER MISSION</p>
+  <h2 class="section-title">서포터즈 참여 미션</h2>
+  <p style="color:rgba(255,255,255,0.6); font-size:14px; margin-bottom:28px; line-height:1.8;">
+    매월 아래 중 하나를 선택해 업로드 후, 카카오톡 채널 '워플원'으로 링크를 보내주세요 (매월 말일까지)
+  </p>
+  <div class="mission-wrap">
+    <div class="mission-card">
+      <div class="mc-or">OPTION A</div>
+      <div class="mc-title">📸 인스타그램</div>
+      <div class="mc-desc">게시글 2건 업로드<br>수업 사진 + 간단한 후기<br>(가이드 및 예시 제공)</div>
+    </div>
+    <div class="mission-card">
+      <div class="mc-or">OPTION B</div>
+      <div class="mc-title">📝 네이버 블로그</div>
+      <div class="mc-desc">포스팅 1건 업로드<br>수업 사진 + 간단한 후기<br>(가이드 및 예시 제공)</div>
+    </div>
+  </div>
+  <div class="notice-box">
+    <p>
+      <strong>⚠ 유의사항</strong><br>
+      서포터즈 기간 동안 콘텐츠 미션 참여를 기준으로 혜택이 제공됩니다.<br>
+      기간 내 1회 이상 미션 수행이 없을 경우 <strong>작품비 15만원이 발생</strong>합니다.<br>
+      리워드 및 작품비 면제 혜택은 서포터즈 활동 참여를 기준으로 제공됩니다.<br>
+      기준에 맞는 콘텐츠에 한해 리워드가 지급됩니다.
+    </p>
+  </div>
+</section>
+
+<!-- Value -->
+<div class="full-section" style="background:#0d0d0d;">
+  <div class="inner">
+    <p class="section-label reveal">WHY WORKPLAY WONDERS</p>
+    <h2 class="section-title reveal">워크플레이 원더스만의<br>차별화된 가치</h2>
+    <div class="value-grid reveal">
+      <div class="value-card">
+        <div class="vc-title"><span class="ico">🧘</span> 연기 테라피</div>
+        <ul>
+          <li>단순한 1회성 공연이 아닌 지속적인 성장</li>
+          <li><em>기초부터</em> 시작해 감정 표현 & 스트레스 해소</li>
+          <li>치유에 중점을 둔 힐링 연기 클래스</li>
+        </ul>
+      </div>
+      <div class="value-card">
+        <div class="vc-title"><span class="ico">✍️</span> 맞춤형 창작 연극</div>
+        <ul>
+          <li>수강생의 <em>추구미와 개성을 반영</em>한 창작 연극</li>
+          <li>성비와 연령대를 고려한 나만의 스타일</li>
+          <li>개인에게 맞는 독창적인 무대 경험</li>
+        </ul>
+      </div>
+      <div class="value-card">
+        <div class="vc-title"><span class="ico">🎯</span> 소규모 집중 케어</div>
+        <ul>
+          <li><em>한 반 12명 이하</em>, 두 팀 이상 운영 ✗</li>
+          <li>1:1 맞춤 코칭 & 원활한 소통</li>
+          <li>더욱 깊이 있는 연기 경험 가능</li>
+        </ul>
+      </div>
+      <div class="value-card">
+        <div class="vc-title"><span class="ico">📷</span> 개인 프로필 촬영 지원</div>
+        <ul>
+          <li>스튜디오 촬영 전문 지원</li>
+          <li>두 가지 컨셉으로 촬영한 <em>원본과 보정본</em> 모두 제공</li>
+          <li>개인 프로필로 바로 활용 가능</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- Why Acting -->
+<div class="full-section" style="background:#111;">
+  <div class="inner">
+    <p class="section-label reveal">WHY ACTING</p>
+    <h2 class="section-title reveal">연기를 배워야 하는 이유</h2>
+    <div class="why-grid reveal">
+
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-icon">🧠</div>
+        <div class="why-title">쌓인 감정이 빠져나간다</div>
+        <div class="why-body">
+          직장에서, 관계에서 꾹 눌러두었던 감정들—<br>
+          연기 안에서는 그것을 마음껏 꺼낼 수 있습니다.<br>
+          화도, 슬픔도, 안전하게 표출되는 순간<br>
+          몸과 마음이 한결 가벼워지는 걸 느끼게 됩니다.
+        </div>
+      </div>
+
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-icon">🪞</div>
+        <div class="why-title">나를 더 선명하게 알게 된다</div>
+        <div class="why-body">
+          다른 사람의 감정을 연기하다 보면,<br>
+          오히려 내 감정이 보이기 시작합니다.<br>
+          내가 무엇에 반응하고, 무엇을 두려워하는지—<br>
+          연기는 그 답을 생각보다 빨리 꺼내줍니다.
+        </div>
+      </div>
+
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-icon">💬</div>
+        <div class="why-title">말하는 방식이 달라진다</div>
+        <div class="why-body">
+          목소리, 눈 맞춤, 몸짓—<br>
+          연기 훈련은 표현하는 방법 자체를 바꿉니다.<br>
+          발표가 편해지고, 사람들 앞에서<br>
+          한결 자연스러운 내 모습을 만나게 됩니다.
+        </div>
+      </div>
+
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-icon">🌱</div>
+        <div class="why-title">매주 한 번, 진짜 쉬는 시간</div>
+        <div class="why-body">
+          잘해야 한다는 압박 없이,<br>
+          그냥 몸을 쓰고 웃고 표현하는 시간.<br>
+          어느 순간 그 두 시간이 한 주 중<br>
+          가장 기다려지는 시간이 되어 있습니다.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- Timeline -->
+<section class="reveal">
+  <p class="section-label">PROGRAM FLOW</p>
+  <h2 class="section-title">워플원 7기 일정</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="ti-date">04.21 ~ 05.08</div>
+      <div class="ti-title">📣 서포터즈 모집</div>
+      <div class="ti-sub">신청 마감 5월 8일 23:59까지</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">05.11</div>
+      <div class="ti-title">📋 결과 발표</div>
+      <div class="ti-sub">개별 안내 (카카오톡 채널)</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">05.13 ~ 수업 시작</div>
+      <div class="ti-title">🎬 수업 시작</div>
+      <div class="ti-sub">매주 수요일 19:30~22:00 · 구로/가산디지털단지역 인근</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">20주 과정</div>
+      <div class="ti-title">🧑‍🎭 연기 훈련</div>
+      <div class="ti-sub">소규모 집중 케어, 1:1 맞춤 코칭으로 성장</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">10.03 ~ 10.04</div>
+      <div class="ti-title">🎭 최종 공연</div>
+      <div class="ti-sub">혜화역 인근 · 2일간 무대 공연 참여</div>
+    </div>
+  </div>
+</section>
+
+<!-- Poster -->
+<div class="full-section" style="background:#0a0a0a; padding-top:0;">
+  <div class="inner">
+    <p class="section-label reveal" style="text-align:center;">공고 포스터</p>
+    <div class="poster-section reveal">
+      <img src="/mnt/user-data/uploads/1776945334292_image.png" alt="워크플레이 원더스 서포터즈 모집 포스터" onerror="this.style.display='none'">
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="deadline"><span class="dot"></span> 마감 임박 · 5월 8일 23:59까지</div>
+  <h2>무대 위의 빛,<br>당신이 될 순간</h2>
+  <p>연기 경험이 없어도 괜찮습니다.<br>워크플레이 원더스가 기초부터 무대까지 함께합니다.</p>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSdFp9Lg8p_-sUWjCTqhtJWTPkTq1xoZH-iQU3hOmqhtcqlckQ/viewform?usp=dialog" target="_blank" class="cta-btn">지금 바로 신청하기 →</a>
+  <p style="margin-top:24px; font-size:13px; color:var(--gray-500);">
+    문의: 카카오톡 채널 <a href="https://pf.kakao.com/_VQbrn" target="_blank" style="color:var(--yellow);">워플원</a> (평일 9:30~18:00)
+  </p>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="ft-logo">WORKPLAY <span>WONDERS</span></div>
+  <p>
+    카카오톡 채널: <a href="https://pf.kakao.com/_VQbrn" target="_blank">워플원</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+    인스타그램: <a href="https://www.instagram.com/workplay_wonders" target="_blank">@workplay_wonders</a><br>
+    © 2026 Workplay Wonders. All rights reserved.
+  </p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursor-follower');
+  let mx = 0, my = 0, fx = 0, fy = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animateFollower() {
+    fx += (mx - fx - 18) * 0.12;
+    fy += (my - fy - 18) * 0.12;
+    follower.style.left = fx + 'px';
+    follower.style.top = fy + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  document.querySelectorAll('a, button, .schedule-card, .value-card, .mission-card, .benefit-row').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      follower.style.transform = 'scale(1.5)';
+      follower.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      follower.style.transform = 'scale(1)';
+      follower.style.opacity = '0.6';
+    });
+  });
+
+  // Countdown
+  function updateCountdown() {
+    const deadline = new Date('2026-05-08T23:59:00+09:00');
+    const now = new Date();
+    const diff = deadline - now;
+    if (diff <= 0) {
+      document.getElementById('countdown').innerHTML = '<span style="color:var(--accent-red);font-weight:700;">마감되었습니다</span>';
+      return;
+    }
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const secs = Math.floor((diff % (1000*60)) / 1000);
+    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Mobile: hide custom cursor
+  if ('ontouchstart' in window) {
+    cursor.style.display = 'none';
+    follower.style.display = 'none';
+    document.body.style.cursor = 'auto';
+  }
+</script>
+
+</body>
+</html>
